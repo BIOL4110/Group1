@@ -141,3 +141,5 @@ AIC(model) #Yes it is
 
 
 
+writeLines(capture.output(sessionInfo()), "outputs/sessionInfo.txt")
+
