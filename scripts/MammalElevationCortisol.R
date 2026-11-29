@@ -81,7 +81,9 @@ ggplot(FinalMammal)+
   geom_histogram(aes(x=Combined_BC_Mean),fill="green",col="black",alpha=0.5)
 ggplot(FinalMammal)+
   geom_histogram(aes(x=logCort),col="black",fill="blue",alpha=0.5)
-
+shaptest<-shapiro.test(logCortisol)
+shaptest<-tidy(shaptest)
+save(shaptest,file="outputs/swtestresults.txt") # This isn't readable and idk how to do this.
 MammalOutput <- tidy(model, conf.int = TRUE)
 MammalOutput
 
