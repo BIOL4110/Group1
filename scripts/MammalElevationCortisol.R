@@ -72,8 +72,15 @@ plot(model)
 #ggplot(model)+geom_point(aes(x=Elevation,y=Combined_BC_Mean))+
   #ylab("Mean Cortisol (ng/mL)")+
   #xlab("Elevation (m)")
+Cortisol<-FinalMammal$Combined_BC_Mean
+logCortisol<-FinalMammal$logCort
+par(mfrow=c(1,2))
+hist(Cortisol);hist(logCortisol)
 
-
+ggplot(FinalMammal)+
+  geom_histogram(aes(x=Combined_BC_Mean),fill="green",col="black",alpha=0.5)
+ggplot(FinalMammal)+
+  geom_histogram(aes(x=logCort),col="black",fill="blue",alpha=0.5)
 
 MammalOutput <- tidy(model, conf.int = TRUE)
 MammalOutput
