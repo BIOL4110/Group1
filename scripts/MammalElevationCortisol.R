@@ -88,8 +88,8 @@ MammalOutput <- tidy(model, conf.int = TRUE)
 MammalOutput
 
 
-hist(FinalMammal$logCortisol)
-
+hist(FinalMammal$logCortisol,col="blue",xlab="logCortisol",main=NULL)
+hist(FinalMammal$Combined_BC_Mean,col="red",xlab="Cortisol",main=NULL)
 #glance(model)
 
 ##Creating a tree
