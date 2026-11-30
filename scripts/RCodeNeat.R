@@ -99,9 +99,15 @@ pglmmplot$fit <- as.vector(X_new %*% pglmmModellog$B)
 
 ggplot(FinalMammal, aes(x = Elevation, y = logCort)) +
   geom_point() +
-  geom_line(data = pglmmplot, aes(x = Elevation, y = fit),colour = "blue", linewidth = 1)+
-  ylab("logCortisol (ng/mL)")+
-  xlab("Elevation (m)")
+  geom_line(data = pglmmplot, aes(x = Elevation, y = fit),
+            colour = "blue", linewidth = 1) +
+  ylab("log Cortisol (ng/mL)") +
+  xlab("Elevation (m)") +
+  theme_classic() +
+  theme(
+    axis.title = element_text(size = 16, face = "bold"),
+    axis.text  = element_text(size = 12)
+  )
 #Save plot as image
 save.image(file="outputs/pglmmPlot.png")
 
