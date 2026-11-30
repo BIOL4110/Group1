@@ -121,7 +121,7 @@ est <- 0.0020147
 se  <- 0.0004931
 c(lower = est - 1.96 * se, upper = est + 1.96 * se)
 
-
+print(pglmmModellog$AIC)
 
 X <- model.matrix(~ Elevation, data = FinalMammal)
 var_fixed  <- var(as.vector(X %*% pglmmModellog$B))
