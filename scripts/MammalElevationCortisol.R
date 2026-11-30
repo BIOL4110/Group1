@@ -255,13 +255,13 @@ new_dat$upper <- new_dat$pred + 1.96 * new_dat$se
 ggplot() +
   geom_point(data = FinalMammal, 
              aes(x = Elevation, y = logCort), 
-             alpha = 0.6, size = 2.5, color = "gray30") +
+             alpha = 0.5, size = 2, color = "black") +
 geom_ribbon(data = new_dat, 
               aes(x = Elevation, ymin = lower, ymax = upper), 
-              fill = "#2b8cbe", alpha = 0.25)+
+              fill = "green", alpha = 0.25)+
 geom_line(data = new_dat, 
           aes(x = Elevation, y = pred), 
-          color = "#08589e", linewidth = 1.2) +
+          color = "forestgreen", linewidth = 1.2) +
   labs(
     x = "Elevation",
     y = "log(Cortisol)") +
@@ -286,7 +286,7 @@ pglmmplot <- data.frame(
                   length.out = 100)
 )
 X_new <- model.matrix(~ Elevation, data = pglmmplot)
-pglmmplot$fit <- as.vector(X_new %*% pglmmModel$B)
+pglmmplot$fit <- as.vector(X_new %*% pglmmModellog$B)
 
 new_dat$pred <- as.vector(X %*% beta)
 ggplot() +
