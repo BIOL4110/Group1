@@ -144,6 +144,38 @@ marginal    <- var_fixed / (var_fixed + var_random + var_resid) #R-squared of el
 conditional <- (var_fixed + var_random) / (var_fixed + var_random + var_resid) #R-squared based on elevation and phylogeny
 c(marginal = marginal, conditional = conditional)
 
+##Plot for CI
+new_dat <- data.frame(
+  Elevation = seq(min(FinalMammal$Elevation, na.rm = TRUE),
+                  max(FinalMammal$Elevation, na.rm = TRUE),
+                  length.out = 100))
+X_new <- model.matrix(~ Elevation, data = new_dat)
+new_dat$pred <- as.vector(X_new %*% pglmmModellog$B)
+
+se_fit <- sqrt(rowSums((X_new %*% pglmmModellog$B.cov) * X_new))
+tcrit  <- qt(0.975, df = 10)
+
+new_dat$lower <- new_dat$pred - tcrit * se_fit
+new_dat$upper <- new_dat$pred + tcrit * se_fit
+
+ggplot() +
+  geom_point(data = FinalMammal,
+             aes(x = Elevation, y = logCort),
+             alpha = 0.5, size = 2, color = "black") +
+  geom_ribbon(data = new_dat,
+              aes(x = Elevation, ymin = lower, ymax = upper),
+              fill = "green", alpha = 0.25) +
+  geom_line(data = new_dat,
+            aes(x = Elevation, y = pred),
+            color = "forestgreen", linewidth = 1.2) +
+  labs(
+    x = "Elevation (m)",
+    y = "log Cortisol (ng/mL)") +
+  theme_classic() +
+  theme(
+    axis.title = element_text(size = 18, face = "bold"),
+    axis.text  = element_text(size = 14)
+  )
 
 
 #Is this complex model really more accurate than a generic linear model?
