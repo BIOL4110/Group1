@@ -11,6 +11,8 @@ library(rotl)
 library(phylosignal)
 library(nlme)
 library(ape)
+sessionInfo<-sessionInfo()
+save(sessionInfo,file="outputs/SessionInfo.pdf")
 ##Importing Dataset
 HorBase<-read.csv(fromhere::from_rproj("data/raw/mammalraw.csv"))
 ##Cleaning Dataset
@@ -66,6 +68,8 @@ tree <- compute.brlen(tree, method = "Grafen")
 #Verifying proper object type
 is.ultrametric(tree) 
 class(tree)
+plot(tree)
+png("outputs/phylo_plot.png")
 
 
 #Running PGLMM
@@ -74,9 +78,12 @@ pglmmModel <- pglmm(
   data = FinalMammal, 
   cov_ranef = list(GenSpec = tree), #Compare to the phylogenetic tree we made
   REML=FALSE) 
-##Instead we should use normalized data
+##This works but the assumptions of the model demand normalized data
+hist(FinalMammal$Combined_BC_Mean) #This does not look normalized
+
 #Let's create a log transformed column for our Cortisol
 FinalMammal<-FinalMammal |> mutate(logCort=log(Combined_BC_Mean))
+hist(FinalMammal$logCort) # This looks substantially better
 #Try the model again with log-transformed data
 pglmmModellog <- pglmm(
   logCort ~ Elevation + (1 | GenSpec__), 
@@ -88,6 +95,7 @@ summary(pglmmModellog)
 
 
 ##Plot
+#Create a new dataframe so that we can plot it with the fit
 pglmmplot <- data.frame(
   Elevation = seq(min(FinalMammal$Elevation, na.rm = TRUE),
                   max(FinalMammal$Elevation, na.rm = TRUE),
@@ -99,6 +107,7 @@ pglmmplot$fit <- as.vector(X_new %*% pglmmModellog$B)
 
 ggplot(FinalMammal, aes(x = Elevation, y = logCort)) +
   geom_point() +
+<<<<<<< HEAD
   geom_line(data = pglmmplot, aes(x = Elevation, y = fit),
             colour = "blue", linewidth = 1) +
   ylab("log Cortisol (ng/mL)") +
@@ -108,38 +117,41 @@ ggplot(FinalMammal, aes(x = Elevation, y = logCort)) +
     axis.title = element_text(size = 16, face = "bold"),
     axis.text  = element_text(size = 12)
   )
+=======
+  geom_line(data = pglmmplot, aes(x = Elevation, y = fit),colour = "blue", linewidth = 1)+
+  ylab("logCortisol (ng/mL)")+
+  xlab("Elevation (m)")+
+  theme_bw()
+>>>>>>> 3e6be80f77f7b46bab8944738050f599b402579e
 #Save plot as image
 save.image(file="outputs/pglmmPlot.png")
 
-#Okay after hella googling I found out that everything sucks and the NLME is a dumbass R package that doesnt work if you have multiples
-#of the same species so all that stuff was useless and we just have to do a phylogenetic mixed model.
 
-
-
-##Everything below this line is bs
-
-##Attempting CI & R2
+## CI & R2
+#values from pglmm output
 est <- 0.0020147
 se  <- 0.0004931
 c(lower = est - 1.96 * se, upper = est + 1.96 * se)
-#That gives about 0.00105 to 0.00298. To express it as percent change per 100 m:
-(exp(100 * c(0.00105, 0.00298)) - 1) * 100
-#which is roughly 11% to 35%. Because you only have 12 species, 
-#a t-based interval would be slightly wider, so mention that in your write-up.
+
+print(pglmmModellog$AIC)
 
 X <- model.matrix(~ Elevation, data = FinalMammal)
 var_fixed  <- var(as.vector(X %*% pglmmModellog$B))
 var_random <- 0.8737 + 0.0000003235
 var_resid  <- 0.5042
 
-marginal    <- var_fixed / (var_fixed + var_random + var_resid)
-conditional <- (var_fixed + var_random) / (var_fixed + var_random + var_resid)
+marginal    <- var_fixed / (var_fixed + var_random + var_resid) #R-squared of elevation alone
+conditional <- (var_fixed + var_random) / (var_fixed + var_random + var_resid) #R-squared based on elevation and phylogeny
 c(marginal = marginal, conditional = conditional)
 
 
 
+#Is this complex model really more accurate than a generic linear model?
+model<-lm(logCort~Elevation,data=FinalMammal)
+summary(model)
+AIC(model) #Yes it is
 
 
 
-
+writeLines(capture.output(sessionInfo()), "outputs/sessionInfo.txt")
 

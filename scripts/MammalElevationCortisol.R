@@ -72,15 +72,24 @@ plot(model)
 #ggplot(model)+geom_point(aes(x=Elevation,y=Combined_BC_Mean))+
   #ylab("Mean Cortisol (ng/mL)")+
   #xlab("Elevation (m)")
+Cortisol<-FinalMammal$Combined_BC_Mean
+logCortisol<-FinalMammal$logCort
+par(mfrow=c(1,2))
+hist(Cortisol);hist(logCortisol)
 
-
-
+ggplot(FinalMammal)+
+  geom_histogram(aes(x=Combined_BC_Mean),fill="green",col="black",alpha=0.5)
+ggplot(FinalMammal)+
+  geom_histogram(aes(x=logCort),col="black",fill="blue",alpha=0.5)
+shaptest<-shapiro.test(logCortisol)
+shaptest<-tidy(shaptest)
+save(shaptest,file="outputs/swtestresults.txt") # This isn't readable and idk how to do this.
 MammalOutput <- tidy(model, conf.int = TRUE)
 MammalOutput
 
 
-hist(FinalMammal$logCortisol)
-
+hist(FinalMammal$logCortisol,col="blue",xlab="logCortisol",main=NULL)
+hist(FinalMammal$Combined_BC_Mean,col="red",xlab="Cortisol",main=NULL)
 #glance(model)
 
 ##Creating a tree
@@ -244,19 +253,23 @@ new_dat$se <- sqrt(diag(X %*% vcov_mat %*% t(X)))
 new_dat$lower <- new_dat$pred - 1.96 * new_dat$se
 new_dat$upper <- new_dat$pred + 1.96 * new_dat$se
 ggplot() +
-  geom_point(data = FinalMammal, 
-             aes(x = Elevation, y = logCort), 
-             alpha = 0.6, size = 2.5, color = "gray30") +
-geom_ribbon(data = new_dat, 
-              aes(x = Elevation, ymin = lower, ymax = upper), 
-              fill = "#2b8cbe", alpha = 0.25)+
-geom_line(data = new_dat, 
-          aes(x = Elevation, y = pred), 
-          color = "#08589e", linewidth = 1.2) +
+  geom_point(data = FinalMammal,
+             aes(x = Elevation, y = logCort),
+             alpha = 0.5, size = 2, color = "black") +
+  geom_ribbon(data = new_dat,
+              aes(x = Elevation, ymin = lower, ymax = upper),
+              fill = "green", alpha = 0.25) +
+  geom_line(data = new_dat,
+            aes(x = Elevation, y = pred),
+            color = "forestgreen", linewidth = 1.2) +
   labs(
-    x = "Elevation",
+    x = "Elevation (m)",
     y = "log(Cortisol)") +
-  theme_bw()
+  theme_classic() +
+  theme(
+    axis.title = element_text(size = 18, face = "bold"),
+    axis.text  = element_text(size = 14)
+  )
 ##EDit
 ##Plot attempt of logged version
 
@@ -277,7 +290,7 @@ pglmmplot <- data.frame(
                   length.out = 100)
 )
 X_new <- model.matrix(~ Elevation, data = pglmmplot)
-pglmmplot$fit <- as.vector(X_new %*% pglmmModel$B)
+pglmmplot$fit <- as.vector(X_new %*% pglmmModellog$B)
 
 new_dat$pred <- as.vector(X %*% beta)
 ggplot() +
