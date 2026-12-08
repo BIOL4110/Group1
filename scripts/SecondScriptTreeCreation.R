@@ -1,4 +1,5 @@
 library(rotl)
+library(ape)
 read.csv(fromhere::from_rproj("outputs/FinalMammal.csv")
 #Create a tree to account for species non-independence
 #relevant species to the tree 
