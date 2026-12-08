@@ -33,5 +33,8 @@ FinalMammal <- FinalMammal[!is.na(FinalMammal$Elevation), ]
 
 #Add a column with the full species name into our data so that it can be compared to tree tips.
 FinalMammal<-FinalMammal |> mutate(GenSpec=paste(Genus,Species,sep="_"))
+##Normalizing Data
+FinalMammal<-FinalMammal |> mutate(logCortisol=log(Combined_BC_Mean))
+
 #Save this to our repository
 write.csv(file="data/clean/FinalMammal.csv",FinalMammal)
