@@ -1,0 +1,20 @@
+Linear mixed model fit by maximum likelihood
+
+Call:logCortisol ~ Elevation
+
+logLik    AIC    BIC 
+-71.22 152.44 156.85 
+
+Random effects:
+             Variance   Std.Dev
+1|GenSpec   8.737e-01 0.9347440
+1|GenSpec__ 3.235e-07 0.0005688
+residual    5.042e-01 0.7100634
+
+Fixed effects:
+                Value Std.Error  Zscore    Pvalue    
+(Intercept) 3.7096523 0.3709654 10.0000 < 2.2e-16 ***
+Elevation   0.0020147 0.0004931  4.0857 4.395e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
