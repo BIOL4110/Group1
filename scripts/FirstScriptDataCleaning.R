@@ -1,6 +1,5 @@
 library(dplyr)
-sessionInfo<-sessionInfo()
-save(sessionInfo,file="outputs/SessionInfo.pdf")
+writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
 ##Importing Dataset
 HorBase<-read.csv(fromhere::from_rproj("data/raw/mammalraw.csv"))
 ##Cleaning Dataset
