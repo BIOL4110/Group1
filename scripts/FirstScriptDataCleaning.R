@@ -1,4 +1,5 @@
 library(dplyr)
+library(fromhere)
 writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
 ##Importing Dataset
 HorBase<-read.csv(fromhere::from_rproj("data/raw/mammalraw.csv"))
