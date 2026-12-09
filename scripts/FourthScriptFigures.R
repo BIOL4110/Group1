@@ -4,12 +4,25 @@ library(phyr)
 library(ggplot2)
 library(fromhere)
 library(lme4)
+library(patchwork)
 FinalMammal<-read.csv(from_rproj("data/clean/FinalMammal.csv"))
 tree<-read.tree(from_rproj("outputs/phylo_tree.nwk"))
 ##Histogram of normalcy
-par(mfrow=c(1,2))
-hist(FinalMammal$logCortisol,col="blue",xlab="logCortisol",main=NULL)
-hist(FinalMammal$Combined_BC_Mean,col="red",xlab="Cortisol",main=NULL)
+pLog<-ggplot(FinalMammal)+
+  geom_histogram(aes(logCortisol),binwidth = 0.25,fill="forestgreen",col="black")+
+  theme_classic() +
+  theme(
+    axis.title = element_text(size = 18, face = "bold"),
+    axis.text  = element_text(size = 14))
+pReg<-ggplot(FinalMammal)+
+  geom_histogram(aes(Combined_BC_Mean),fill="green",col="black")+
+  theme_classic() +
+  xlab("Cortisol (ng/mL)")+
+  theme(
+    axis.title = element_text(size = 18, face = "bold"),
+    axis.text  = element_text(size = 14))
+pReg+pLog
+  ggsave(filename = "outputs/formattedhistograms.png")
 #PGLMM Model
 pglmmModellog <- pglmm(
   logCortisol ~ Elevation + (1 | GenSpec__), 
@@ -49,3 +62,4 @@ ggplot() +
     axis.text  = element_text(size = 14)
   )
 
+ggsave(filename="outputs/CIpglmmPlot.png",plot = get_last_plot(),dpi=300)
