@@ -2,6 +2,8 @@
 library(ape)
 library(phyr)
 library(ggplot2)
+library(fromhere)
+library(lme4)
 FinalMammal<-read.csv(from_rproj("data/clean/FinalMammal.csv"))
 tree<-read.tree(from_rproj("outputs/phylo_tree.nwk"))
 ##Histogram of normalcy
