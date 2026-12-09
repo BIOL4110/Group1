@@ -1,3 +1,4 @@
+##Running PGLMM and obtaining statistical values
 library(phyr)
 library(lme4)
 FinalMammal<-read.csv(from_rproj("data/clean/FinalMammal.csv"))

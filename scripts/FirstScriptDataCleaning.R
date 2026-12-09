@@ -1,3 +1,4 @@
+#Data cleaning
 library(dplyr)
 library(fromhere)
 writeLines(capture.output(sessionInfo()), "sessionInfo.txt")

@@ -1,8 +1,9 @@
+#Create a tree to account for species non-independence
 library(rotl)
 library(ape)
 library(fromhere)
 read.csv(fromhere::from_rproj("outputs/FinalMammal.csv")
-#Create a tree to account for species non-independence
+
 #relevant species to the tree 
 species <- c("Connochaetes taurinus", "Ctenomys talarum", "Lynx pardinus", "Macaca mulatta", "Octodon degus", "Ornithorhynchus anatinus", "Ovibos moschatus", "Papio cynocephalus", "Tamias amoenus", "Tragelaphus strepsiceros", "Urocitellus parryii", "Ursus maritimus")
 #Extracting tree data based on the species
