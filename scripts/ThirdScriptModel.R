@@ -1,4 +1,5 @@
 library(phyr)
+library(lme4)
 FinalMammal<-read.csv(from_rproj("data/clean/FinalMammal.csv"))
 tree<-read.tree(from_rproj("outputs/phylo_tree.nwk"))
 ##PGLMM
@@ -31,6 +32,6 @@ c(marginal = marginal, conditional = conditional)
 #This is always going to increase with amount of variables but it is helpful to know.
 
 #Is this complex model really more accurate than a generic linear model?
-model<-lm(logCort~Elevation,data=FinalMammal)
+model<-lm(logCortisol~Elevation,data=FinalMammal)
 summary(model)
 AIC(model) #Yes it is
