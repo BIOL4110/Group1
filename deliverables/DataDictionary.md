@@ -1,7 +1,5 @@
----
-title: "Data Dictionary"
-output: html_document
----
+# Data Dictionary
+
 **Species** - Species name of each observation
 
 **F_BC_MEAN** - Mean blood cortisol concentration of Female individuals evaluated in this study. Reported in nanograms per milliliters
