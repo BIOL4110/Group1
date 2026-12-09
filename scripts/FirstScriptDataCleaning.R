@@ -1,7 +1,7 @@
 #Data cleaning
 library(dplyr)
 library(fromhere)
-writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
+writeLines(capture.output(sessionInfo()), "sessionInfo1.txt")
 ##Importing Dataset
 HorBase<-read.csv(fromhere::from_rproj("data/raw/mammalraw.csv"))
 ##Cleaning Dataset

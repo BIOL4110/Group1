@@ -2,6 +2,7 @@
 library(rotl)
 library(ape)
 library(fromhere)
+writeLines(capture.output(sessionInfo()), "sessionInfo2.txt")
 read.csv(fromhere::from_rproj("outputs/FinalMammal.csv")
 
 #relevant species to the tree 
