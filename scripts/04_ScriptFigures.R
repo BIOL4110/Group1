@@ -64,3 +64,7 @@ ggplot() +
   )
 
 ggsave(filename="outputs/CIpglmmPlot.png",plot = get_last_plot(),dpi=300)
+##Plotting simple comparison of cortisol and elevation
+ggplot(FinalMammal)+geom_point(aes(x=Elevation,y=Combined_BC_Mean))+
+  ylab("Mean Cortisol (ng/mL)")+
+  xlab("Elevation (m)")
