@@ -1,6 +1,7 @@
 ##Running PGLMM and obtaining statistical values
 library(phyr)
 library(lme4)
+library(DHARMa)
 writeLines(capture.output(sessionInfo()), "sessionInfo3.txt")
 FinalMammal<-read.csv(from_rproj("data/clean/FinalMammal.csv"))
 tree<-read.tree(from_rproj("outputs/phylo_tree.nwk"))
@@ -10,7 +11,14 @@ pglmmModellog <- pglmm(
   data = FinalMammal, 
   cov_ranef = list(GenSpec = tree),
   REML=FALSE) 
+##check assumptions
+resids <- suppressWarnings(simulateResiduals(pglmmModellog, plot = TRUE))
 
+testDispersion(resids)
+testZeroInflation(resids)
+#The assumption graphs were all clean. The only flagged assumption is that of homoscedascity, though the highlighted curve at residual 0.25 has confidence intervals that mostly overlap the line.
+
+#obtain results
 summary(pglmmModellog)
 ##Save the summary to our repository
 writeLines(capture.output(summary(pglmmModellog)), "outputs/pglmmlogsummary.txt")
