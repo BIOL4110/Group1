@@ -12,6 +12,7 @@ tree<-read.tree(from_rproj("outputs/phylo_tree.nwk"))
 pLog<-ggplot(FinalMammal)+
   geom_histogram(aes(logCortisol),binwidth = 0.25,fill="forestgreen",col="black")+
   theme_classic() +
+  xlab("logCortisol (ng/mL)")+
   theme(
     axis.title = element_text(size = 18, face = "bold"),
     axis.text  = element_text(size = 14))
@@ -67,6 +68,7 @@ ggsave(filename="outputs/CIpglmmPlot.png",plot = get_last_plot(),dpi=300)
 ##Plotting simple comparison of cortisol and elevation
 ggplot(FinalMammal)+geom_point(aes(x=Elevation,y=Combined_BC_Mean),size = 2, alpha=0.5, colour = "forestgreen")+
   ylab("Cortisol (ng/mL)")+
+  xlab("Elevation (m)")+
   theme_classic() +
   theme(
     axis.title = element_text(size = 18, face = "bold"),
