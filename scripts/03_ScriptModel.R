@@ -36,8 +36,8 @@ var_fixed  <- var(as.vector(X %*% pglmmModellog$B))
 var_random <- 0.8737 + 0.0000003235 #values from output
 var_resid  <- 0.5042 #Value from output
 
-marginal    <- var_fixed / (var_fixed + var_random + var_resid) #R-squared based on elevation alone
-conditional <- (var_fixed + var_random) / (var_fixed + var_random + var_resid) #R-squared based on elevation and phylogeny
+marginal    <- var_fixed / (var_fixed + var_random + var_resid) #R-squared based on elevation and species matrix
+conditional <- (var_fixed + var_random) / (var_fixed + var_random + var_resid) #R-squared based on elevation and phylogeny covariance
 c(marginal = marginal, conditional = conditional)
 #This is always going to increase with amount of variables but it is helpful to know.
 
