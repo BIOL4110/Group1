@@ -23,7 +23,7 @@ pReg<-ggplot(FinalMammal)+
     axis.title = element_text(size = 18, face = "bold"),
     axis.text  = element_text(size = 14))
 pReg+pLog
-  ggsave(filename = "outputs/formattedhistograms.png")
+  ggsave(filename = "outputs/formattedhistograms.png",dpi=300)
 #PGLMM Model
 pglmmModellog <- pglmm(
   logCortisol ~ Elevation + (1 | GenSpec__), 
@@ -65,6 +65,11 @@ ggplot() +
 
 ggsave(filename="outputs/CIpglmmPlot.png",plot = get_last_plot(),dpi=300)
 ##Plotting simple comparison of cortisol and elevation
-ggplot(FinalMammal)+geom_point(aes(x=Elevation,y=Combined_BC_Mean))+
-  ylab("Mean Cortisol (ng/mL)")+
-  xlab("Elevation (m)")
+ggplot(FinalMammal)+geom_point(aes(x=Elevation,y=Combined_BC_Mean),size = 2, alpha=0.5, colour = "forestgreen")+
+  ylab("Cortisol (ng/mL)")+
+  theme_classic() +
+  theme(
+    axis.title = element_text(size = 18, face = "bold"),
+    axis.text  = element_text(size = 14)
+  )
+ggsave(filename = "outputs/RawGraphFormatted.png",dpi=300)
