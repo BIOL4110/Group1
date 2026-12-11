@@ -28,8 +28,10 @@ The following R packages were used for data processing, visualization, and stati
 - **dplyr:** to filter, select, group, and summarize the mammalian dataset.
 - **ggplot2:** to visualize the elevation and baseline cortisol concentrations relationship.
 - **WebPower:** to conduct a statistical power analysis for linear regression.
-- **broom:** for the organizing and extraction of results from the linear regression model.
+- **broom:** for 
+# To be added: phyr, lme4, ape, rotl, patchwork, DHARMa
 
+#To be removed: broom, webpowerthe organizing and extraction of results from the linear regression model.
 
 
 
