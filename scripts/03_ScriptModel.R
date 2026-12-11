@@ -2,6 +2,8 @@
 library(phyr)
 library(lme4)
 library(DHARMa)
+library(fromhere)
+library(ape)
 writeLines(capture.output(sessionInfo()), "sessionInfo3.txt")
 FinalMammal<-read.csv(from_rproj("data/clean/FinalMammal.csv"))
 tree<-read.tree(from_rproj("outputs/phylo_tree.nwk"))
