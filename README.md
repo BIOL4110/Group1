@@ -38,9 +38,9 @@ We generated a phylogenetic tree using the Open Tree of Life and the rotl packag
 
 Raw Hormonebase dataset available in the [HormoneBase Figshare repository](https://doi.org/10.6084/m9.figshare.5649727)
 
-The R Script Execution Order:
+R scripts are located in the 'scripts' folder. 
 
-R scripts are located in the 'scripts' folder. Order is as follows: 
+**R Script Execution Order:**
 
 1) FirstLookatData.R - Preliminary investigation, data visualization, initial statistical analyses
 2) MammalElevationCortisol.R - Filtering of mammalian cortisol data, preliminary tests
