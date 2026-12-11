@@ -1,7 +1,7 @@
 # Group1
 Group1Repository - Amber, Maeve, Shane, Maxine, Amanda
 
-Team Agreement can be found [here](https://github.com/BIOL4110/Group1/blob/main/TeamAgreement.md)
+Team Agreement can be found [here](https://github.com/BIOL4110/Group1/blob/main/deliverables/TeamAgreement/TeamAgreement.md)
 
 ## Project Description
 This project investigates the relationship between elevation and baseline glucocorticoid (GC) concentrations across several terrestrial mammalian species. Deriving data from HormoneBase, we explore whether baseline GC concentrations vary along an elevational gradient and consider how physiological responses and adaptations to high-altitude environmental conditions may affect these patterns.
@@ -60,5 +60,5 @@ To run the exploratory scripts, additional packages used in preliminary analyses
 
 ## Final Report
 
-The Final Report can be found [here](https://github.com/BIOL4110/Group1/blob/main/Final%20Report/FINAL_REPORT_BIOL4110_GROUP1.docx).
+The Final Report can be found [here](https://github.com/BIOL4110/Group1/blob/main/deliverables/Final%20Report/FINAL_REPORT_BIOL4110_GROUP1.docx).
 

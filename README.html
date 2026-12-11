@@ -356,25 +356,34 @@ display: none;
 <h1>Group1</h1>
 <p>Group1Repository - Amber, Maeve, Shane, Maxine, Amanda</p>
 <p>Team Agreement can be found <a href="https://github.com/BIOL4110/Group1/blob/main/TeamAgreement.md">here</a></p>
-<div id="data-reproducibility" class="section level2">
-<h2>Data Reproducibility</h2>
+<div id="project-description" class="section level2">
+<h2>Project Description</h2>
+<p>This project investigates the relationship between elevation and
+baseline glucocorticoid (GC) concentrations across several terrestrial
+mammalian species. Deriving data from HormoneBase, we explore whether
+baseline GC concentrations vary along an elevational gradient and
+consider how physiological responses and adaptations to high-altitude
+environmental conditions may affect these patterns.</p>
+<p>Our study considers two competing hypotheses: 1. Mammals at higher
+elevations will have higher baseline GC levels than those at lower
+elevations, due to physiological stress associated with hypoxia and
+changes in metabolic rate. 2. Mammals at higher elevations will have
+lower baseline GC levels than those at lower elevations, due to
+physiological adaptations to hypoxia and environmental stressors that
+allow them to maintain homeostasis.</p>
 </div>
 <div id="data-source" class="section level2">
 <h2>Data Source:</h2>
-<p>The data used for this study were obtained from the HormoneBase
-database, which is a compiled collection of steroid hormone measurements
-from populations of free-living vertebrates. Included in the database
-are measurements of glucocorticoids (cortisol and corticosterone) in
-five major vertebrate groups - fish, amphibians, birds, reptiles, and
-mammals.</p>
-<p>The selection of studies for HormoneBase was based on criteria such
-as quantifying plasma hormone concentrations, selecting free-living
-adult populations, and measurements in standardized units (ng/mL). The
-full publication has further details about data collection, research
-selection, and standardization.</p>
-</div>
-<div id="citation" class="section level2">
-<h2>Citation:</h2>
+<p>The data used for this study were obtained from the HormoneBase, a
+publicly available database compiling a collection of steroid hormone
+measurements from populations of free-living vertebrates. Included in
+the database are measurements of gluccocorticoids, (i.e., cortisol and
+corticosterone) across five major vertebrate groups - fish, amphibians,
+birds, reptiles, and mammals.</p>
+<p>The <a href="https://doi.org/10.6084/m9.figshare.5649727">HormoneBase
+Figshare repository</a> has the original dataset available for
+download.</p>
+<p>The CC BY 4.0 licence applies to the associated publication: <a href="https://creativecommons.org/publicdomain/zero/1.0/">licence</a></p>
 <p>[Vitousek, M. N., Johnson, M. A., Donald, J. W., Francis, C. D.,
 Fuxjager, M. J., Goymann, W., Hau, M., Husak, J. F., Kircher, B. K.,
 Knapp, R., Martin, L. B., Miller, E. T., Schoenle, L. A., Uehling, J.
@@ -382,35 +391,65 @@ J., &amp; Williams, T. D. (2018). HormoneBase, a population-level
 database of steroid hormone levels across vertebrates. Scientific Data,
 5(1).] (<a href="https://doi.org/10.1038/sdata.2018.97" class="uri">https://doi.org/10.1038/sdata.2018.97</a>)</p>
 </div>
-<div id="project-description" class="section level2">
-<h2>Project Description</h2>
-<p>This project investigates the relationship between elevation and
-baseline glucocorticoid (GC) concentrations across several terrestrial
-mammalian species. Deriving data from HormoneBase, we explore whether
-baseline GC concentrations vary along an elevational gradient and
-examine how physiological responses and adaptations to high-altitude
-environmental conditions may impact these patterns.</p>
-<p>Our study considers two hypotheses: 1. Mammals at higher elevations
-will have higher baseline GC levels than those at lower elevations, due
-to physiological stress associated with hypoxia and changes in metabolic
-rate. 2. Mammals at higher elevations will have lower baseline GC levels
-than those at lower elevations, due to physiological adaptations to
-hypoxia and environmental stressors that allow them to maintain
-homeostasis.</p>
+<div id="data-selection" class="section level2">
+<h2>Data Selection</h2>
+<p>For this study, records pertaining to baseline cortisol
+concentrations in terrestrial mammals were selected. Mammalian records
+with available female and male baseline cortisol concentrations and
+relative variables needed for our analysis were filtered from the
+dataset.</p>
+<p>A sample-sized-weighted mean for each record was used to combine
+baseline cortisol readings for females and males. The final dataset
+consisted of 56 data points representing 12 mammalian species.</p>
 </div>
-<div id="r-packages" class="section level2">
-<h2>R Packages</h2>
+<div id="statistical-analyses" class="section level2">
+<h2>Statistical Analyses</h2>
+<p>The relationship between natural-log transformed baseline cortisol
+concentrations and elevation was investigated using a phylogenetic
+generalized linear mixed model (PGLMM). While species-level effects
+considered differences among species and shared evolutionary history,
+elevation was included as a fixed effect.</p>
+<p>We generated a phylogenetic tree using the Open Tree of Life and the
+rotl package. Grafen’s approach was used in the ape package to allocate
+branch lengths. The phyr package was used to integrate the generated
+phylogenetic tree into the PGLMM.</p>
+</div>
+<div id="data-reproducibility" class="section level2">
+<h2>DATA REPRODUCIBILITY</h2>
+</div>
+<div id="raw-data" class="section level2">
+<h2>Raw Data</h2>
+<p>Download the raw Hormonebase dataset from <a href="https://doi.org/10.6084/m9.figshare.5649727">HormoneBase Figshare
+repository</a></p>
+<p>R scripts are located in the ‘scripts’ folder.</p>
+<p><strong>R Script Execution Order:</strong></p>
+<ol style="list-style-type: decimal">
+<li>01_ScriptDataCleaning.R - Data cleaning and subsetting</li>
+<li>02_ScriptTreeCreation.R - Obtaining phylogeny for subsetted
+species</li>
+<li>03_ScriptModel.R - Phylogenetic generalized linear mixed model and
+outputs</li>
+<li>04_ScriptFigures.R - Main Figure generation</li>
+</ol>
+</div>
+<div id="r-packages-to-run-main-analysis" class="section level2">
+<h2>R Packages to run Main Analysis:</h2>
 <p>The following R packages were used for data processing,
-visualization, and statistical analyses: - <strong>fromhere:</strong> to
-locate the project directory and import the raw dataset. -
-<strong>dplyr:</strong> to filter, select, group, and summarize the
-mammalian dataset. - <strong>ggplot2:</strong> to visualize the
-elevation and baseline cortisol concentrations relationship. -
-<strong>WebPower:</strong> to conduct a statistical power analysis for
-linear regression. - <strong>broom:</strong> for # To be added: phyr,
-lme4, ape, rotl, patchwork, DHARMa</p>
-<p>#To be removed: broom, webpowerthe organizing and extraction of
-results from the linear regression model.</p>
+visualization, and statistical analyses: - <strong>tidyverse</strong>
+for data cleaning, visualization, and manipulation. -
+<strong>fromhere</strong> to locate the project directory and import the
+raw dataset. - <strong>dplyr</strong> to filter, select, group, and
+summarize the mammalian dataset - <strong>rot1</strong> corresponding
+species names, phylogenetic tree retrieval from Open Tree of Life. -
+<strong>ape</strong> phylogenetic tree preparation and branch length
+allocation using Grafen’s method. - <strong>phyr</strong> PGLMM
+fitting</p>
+<p>To run the exploratory scripts, additional packages used in
+preliminary analyses may be required.</p>
+</div>
+<div id="final-report" class="section level2">
+<h2>Final Report</h2>
+<p>The Final Report can be found <a href="https://github.com/BIOL4110/Group1/blob/main/Final%20Report/FINAL_REPORT_BIOL4110_GROUP1.docx">here</a>.</p>
 </div>
 </div>
 
