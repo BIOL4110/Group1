@@ -36,7 +36,7 @@ We generated a phylogenetic tree using the Open Tree of Life and the rotl packag
 
 ## Raw Data
 
-Raw Hormonebase dataset available in the [HormoneBase Figshare repository](https://doi.org/10.6084/m9.figshare.5649727)
+Download the raw Hormonebase dataset from [HormoneBase Figshare repository](https://doi.org/10.6084/m9.figshare.5649727)
 
 R scripts are located in the 'scripts' folder. 
 
