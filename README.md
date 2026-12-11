@@ -58,6 +58,7 @@ The following R packages were used for data processing, visualization, and stati
 
 To run the exploratory scripts, additional packages used in preliminary analyses may be required. 
 
+## Final Report
 
-The Final Report can be found [here](https://github.com/BIOL4110/Group1/blob/main/Final%20Report/FINAL_REPORT_BIOL4110_GROUP1.docx)
+The Final Report can be found [here](https://github.com/BIOL4110/Group1/blob/main/Final%20Report/FINAL_REPORT_BIOL4110_GROUP1.docx).
 
