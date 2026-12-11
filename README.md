@@ -36,7 +36,7 @@ We generated a phylogenetic tree using the Open Tree of Life and the rotl packag
 
 ## Raw Data
 
-Raw Hormonebase dataset availble in the [HormoneBase Figshare repository](https://doi.org/10.6084/m9.figshare.5649727)
+Raw Hormonebase dataset available in the [HormoneBase Figshare repository](https://doi.org/10.6084/m9.figshare.5649727)
 
 The R Script Execution Order:
 
@@ -47,10 +47,11 @@ R scripts are located in the 'scripts' folder. Order is as follows:
 3) pgls.output.rds - Saved R object linked to phylogenetic analysis
 4) RCodeNeat.R - Main phylogenetic analysis workflow and data-cleaning + phylogenetic tree construction and PGLMM fitting
 
-## R Packages to run main Analysis:
+## R Packages to run Main Analysis:
 The following R packages were used for data processing, visualization, and statistical analyses:
 - **tidyverse** for data cleaning, visualization, and manipulation. 
-- **fromhere:** to locate the project directory and import the raw dataset.
+- **fromhere** to locate the project directory and import the raw dataset.
+- **dplyr** to filter, select, group, and summarize the mammalian dataset
 - **rot1** corresponding species names, phylogenetic tree retrieval from Open Tree of Life.
 - **ape** phylogenetic tree preparation and branch length allocation using Grafen's method.
 - **phyr** PGLMM fitting
