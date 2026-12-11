@@ -42,10 +42,10 @@ R scripts are located in the 'scripts' folder.
 
 **R Script Execution Order:**
 
-1) FirstLookatData.R - Preliminary investigation, data visualization, initial statistical analyses
-2) MammalElevationCortisol.R - Filtering of mammalian cortisol data, preliminary tests
-3) pgls.output.rds - Saved R object linked to phylogenetic analysis
-4) RCodeNeat.R - Main phylogenetic analysis workflow and data-cleaning + phylogenetic tree construction and PGLMM fitting
+1) 01_ScriptDataCleaning.R - Data cleaning and subsetting
+2) 02_ScriptTreeCreation.R - Obtaining phylogeny for subsetted species
+3) 03_ScriptModel.R - Phylogenetic generalized linear mixed model and outputs
+4) 04_ScriptFigures.R - Main Figure generation
 
 ## R Packages to run Main Analysis:
 The following R packages were used for data processing, visualization, and statistical analyses:
