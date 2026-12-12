@@ -60,5 +60,5 @@ To run the exploratory scripts, additional packages used in preliminary analyses
 
 ## Final Report
 
-The Final Report can be found [here](https://github.com/BIOL4110/Group1/blob/main/deliverables/Final%20Report/FINAL_REPORT_BIOL4110_GROUP1.docx).
+The Final Report can be found [here](https://github.com/BIOL4110/Group1/blob/main/deliverables/Final%20Report/FINAL%20PAPER_BIOL4110_GROUP1.docx)
 
